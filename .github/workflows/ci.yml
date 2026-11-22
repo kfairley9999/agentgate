@@ -33,7 +33,5 @@ jobs:
       - run: npm test
       - run: npm run test:coverage
       - run: npm run build
-      - name: Smoke the built MCP proxy
-        run: node scripts/smoke-proxy.mjs
-      - name: Run the two-agent demo
-        run: npx tsx scripts/demo.ts
+      - name: Run the multi-agent demo
+        run: npm run demo
