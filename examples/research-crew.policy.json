@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "defaultEffect": "deny",
+  "redaction": { "additionalKeys": ["ssn"] },
+  "roles": {
+    "researcher": {
+      "limits": {
+        "rate": { "windowMs": 60000, "maxCalls": 20 },
+        "budget": { "maxCost": 5, "currency": "usd" }
+      },
+      "tools": {
+        "web.search": {
+          "effect": "allow",
+          "sourceClass": "untrusted",
+          "cost": 0.01,
+          "args": {
+            "type": "object",
+            "required": ["query"],
+            "properties": {
+              "query": { "type": "string", "minLength": 1, "maxLength": 500 }
+            }
+          }
+        },
+        "web.fetch": {
+          "effect": "allow",
+          "sourceClass": "untrusted",
+          "sinkClass": "network",
+          "taint": { "onTainted": "deny" },
+          "cost": 0.02,
+          "args": {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^https://",
+                "denyPattern": "localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0|169\\.254\\.|metadata\\.google\\.internal|10\\.|192\\.168\\.|::1|file:",
+                "maxLength": 2000
+              }
+            }
+          }
+        },
+        "notes.write": {
+          "effect": "allow",
+          "sinkClass": "fs-write",
+          "taint": { "onTainted": "allow" },
+          "args": {
+            "type": "object",
+            "required": ["path", "body"],
+            "properties": {
+              "path": { "type": "string", "pattern": "^notes/", "denyPattern": "\\.\\." },
+              "body": { "type": "string", "maxLength": 20000 }
+            }
+          }
+        }
+      }
+    },
+    "publisher": {
+      "limits": {
+        "rate": { "windowMs": 60000, "maxCalls": 5 },
+        "budget": { "maxCost": 2, "currency": "usd" }
+      },
+      "tools": {
+        "email.send": {
+          "effect": "approve",
+          "sinkClass": "exfiltration",
+          "taint": { "onTainted": "deny" },
+          "cost": 0.1,
+          "args": {
+            "type": "object",
+            "required": ["to", "subject", "body"],
+            "properties": {
+              "to": { "type": "string", "pattern": "@company\\.example$" },
+              "subject": { "type": "string", "maxLength": 200 },
+              "body": { "type": "string", "maxLength": 8000 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "agents": {
+    "researcher-1": { "role": "researcher" },
+    "writer-1": {
+      "role": "researcher",
+      "tools": {
+        "web.fetch": { "effect": "deny" },
+        "email.send": { "effect": "deny" }
+      }
+    },
+    "publisher-1": { "role": "publisher" }
+  }
+}

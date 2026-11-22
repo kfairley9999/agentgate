@@ -1,0 +1,78 @@
+{
+  "name": "agentgate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A policy-enforcement layer between AI agents and their tools: least privilege, taint tracking, rate and budget limits, approval hooks, and a tamper-evident audit log.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Kevin Fairley",
+  "homepage": "https://github.com/kfairy9999/agentgate",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kfairy9999/agentgate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kfairy9999/agentgate/issues"
+  },
+  "keywords": [
+    "agents",
+    "mcp",
+    "model-context-protocol",
+    "permissions",
+    "policy",
+    "taint-tracking",
+    "audit-log",
+    "multi-agent",
+    "orchestration",
+    "security"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "agentgate-proxy": "./dist/bin/proxy.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THREAT_MODEL.md",
+    "SECURITY.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "demo": "tsx examples/multi-agent-demo.ts",
+    "bench": "tsx scripts/bench.ts",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.38.0",
+    "@types/node": "^24.10.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "eslint": "^9.38.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.6.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vitest": "^3.2.4"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

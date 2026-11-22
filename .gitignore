@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+data/
+*.jsonl
+!policies/*.json
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+reports/
+.osvu/
