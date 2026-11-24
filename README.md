@@ -1,6 +1,6 @@
 # AgentGate
 
-[![CI](https://github.com/kfairy9999/agentgate/actions/workflows/ci.yml/badge.svg)](https://github.com/kfairy9999/agentgate/actions/workflows/ci.yml)
+[![CI](https://github.com/kfairley9999/agentgate/actions/workflows/ci.yml/badge.svg)](https://github.com/kfairley9999/agentgate/actions/workflows/ci.yml)
 
 A policy-enforcement layer between AI agents and their tools.
 
@@ -8,7 +8,7 @@ Agents are useful because they _call tools_. They are dangerous for the same rea
 
 AgentGate is a small TypeScript library, plus an MCP proxy, that enforces **least-privilege policies** on every tool call: allow, deny, or ask a human; check arguments against a schema; track untrusted content into sensitive sinks; cap rate and spend; and write a **hash-chained audit log**.
 
-It is built by [Kevin Fairley](https://kfairy9999.github.io) (Provefirst, Los Angeles) as part of a line of work on autonomous multi-agent orchestration. It is a v0.1 control plane, not a complete security product — read [Limitations](#limitations) and [THREAT_MODEL.md](./THREAT_MODEL.md) before you rely on it.
+It is built by [Kevin Fairley](https://kfairley9999.github.io) (Provefirst, Los Angeles) as part of a line of work on autonomous multi-agent orchestration. It is a v0.1 control plane, not a complete security product — read [Limitations](#limitations) and [THREAT_MODEL.md](./THREAT_MODEL.md) before you rely on it.
 
 ## What it is for
 
@@ -54,7 +54,7 @@ Every `evaluate`, `authorize`, or `invoke` walks the same path, fails closed, an
 Requires Node.js 22.13+. This repository is not published to npm; clone it and install from source.
 
 ```bash
-git clone https://github.com/kfairy9999/agentgate.git
+git clone https://github.com/kfairley9999/agentgate.git
 cd agentgate
 npm ci
 npm test

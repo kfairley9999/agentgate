@@ -6,13 +6,13 @@
   "type": "module",
   "license": "MIT",
   "author": "Kevin Fairley",
-  "homepage": "https://github.com/kfairy9999/agentgate",
+  "homepage": "https://github.com/kfairley9999/agentgate",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kfairy9999/agentgate.git"
+    "url": "git+https://github.com/kfairley9999/agentgate.git"
   },
   "bugs": {
-    "url": "https://github.com/kfairy9999/agentgate/issues"
+    "url": "https://github.com/kfairley9999/agentgate/issues"
   },
   "keywords": [
     "agents",
