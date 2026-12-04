@@ -246,6 +246,10 @@ The suite is 63 tests. The red-team files (`test/redteam/`) assert that AgentGat
 
 CI (GitHub Actions) runs lint, format, typecheck, tests, coverage thresholds, a production build, and the demo on Node 22.
 
+## Tech stack
+
+TypeScript on Node.js 22+, Zod. Tests: Vitest with coverage; ESLint.
+
 ## License
 
 MIT © 2026 Kevin Fairley
